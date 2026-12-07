@@ -383,14 +383,6 @@
             font-size: 0.95rem;
             color: var(--text-muted);
         }
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-            gap: 1rem 2rem;
-            margin: 0;
-        }
-        .skills-grid dt { font-weight: 600; }
-        .skills-grid dd { margin: 0.3rem 0 0; }
         
         a.highlight-link {
             color: var(--accent-color);
@@ -421,10 +413,9 @@
             <div class="menu">
                 <a href="#about">About</a>
                 <a href="#education">Education</a>
-                <a href="#experience">Experience</a>
-                <a href="#projects">Projects</a>
                 <a href="#publications">Papers</a>
-                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Intern</a>
             </div>
         </div>
     </nav>
@@ -509,31 +500,27 @@
                 </div>
             </section>
 
-            <section class="card full-width reveal" id="experience">
-                <h2>Experience</h2>
-                <div class="item-list" id="internship">
-                    <div class="item-header-flex">
-                        <div class="item-title">iFLYTEK Co., Ltd.</div>
-                        <div class="item-date-right">May 2026 – Jul 2026</div>
-                    </div>
-                    <div class="item-subtitle">AI Agent Engineer</div>
-                    <ul>
-                        <li>Built a two-stage pipeline that turns text and screenshots into structured scam risk signals using LLMs, regex, blacklists, and OFCA registered-sender checks.</li>
-                        <li>Built semantic retrieval over scam cases using Qwen Embedding and PostgreSQL, with SerpAPI web search when the case database provided insufficient evidence.</li>
-                        <li>Co-developed a YAML-driven risk rule engine that records risk levels, triggered rules, and supporting evidence.</li>
-                    </ul>
-                </div>
-
+            <section class="card full-width reveal" id="publications">
+                <h2>Research Papers</h2>
                 <div class="item-list">
-                    <div class="item-header-flex">
-                        <div class="item-title">Sina Co., Ltd.</div>
-                        <div class="item-date-right">May 2025 – Jul 2025</div>
-                    </div>
-                    <div class="item-subtitle">AI Agent Development Intern</div>
-                    <ul>
-                        <li>Wrapped Python web scrapers and external APIs as agent tools for retrieving automotive news, announcements, and manufacturer roadmaps.</li>
-                        <li>Built an editor-facing query workflow and prompt templates that assemble source-traceable event timelines for verification and drafting.</li>
-                    </ul>
+                    <div class="item-title">Phantom Force: Injecting Adversarial Tactile Perceptions into Embodied Intelligence via EMI</div>
+                    <p class="item-description"><strong style="color: #fff;">Zirui Kong</strong>, Youqian Zhang, Sze Yiu Chau.</p>
+                    <p class="item-description">
+                        <em>Poster, ACM Asia Conference on Computer and Communications Security (ASIA CCS ’26), June 2026.</em>
+                        <a href="https://doi.org/10.1145/3779208.3804894" target="_blank" rel="noopener" class="highlight-link">DOI</a>
+                    </p>
+                </div>
+                <div class="item-list">
+                    <div class="item-title">On the Privacy Risks Caused by Images in Academic Papers</div>
+                    <p class="item-description">Sze Yiu Chau, Jianyu Lu, Kin Man Leung, Chi Fung Kwan, Che Wei Tu, Tsz Ching Tsang, Xinzhong Zhang, Yee Chiu Chen, <strong style="color: #fff;">Zirui Kong</strong>, Youqian Zhang.</p>
+                    <p class="item-description">
+                        <em>Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security (CCS ’26), November 2026.</em>
+                        <a href="https://doi.org/10.1145/3830454.3846727" target="_blank" rel="noopener" class="highlight-link">DOI</a>
+                    </p>
+                </div>
+                <div class="item-list">
+                    <div class="item-title">When Is a Similar Case Evidence? Web-Published Scam Reports in Local LLM Screening</div>
+                    <p class="item-description"><em>Under review.</em></p>
                 </div>
             </section>
 
@@ -565,50 +552,32 @@
                 </div>
             </section>
 
-            <section class="card full-width reveal" id="publications">
-                <h2>Research Papers</h2>
-                <div class="item-list">
-                    <div class="item-title">Phantom Force: Injecting Adversarial Tactile Perceptions into Embodied Intelligence via EMI</div>
-                    <p class="item-description"><strong style="color: #fff;">Zirui Kong</strong>, Youqian Zhang, Sze Yiu Chau.</p>
-                    <p class="item-description">
-                        <em>Poster, ACM Asia Conference on Computer and Communications Security (ASIA CCS ’26), June 2026.</em>
-                        <a href="https://doi.org/10.1145/3779208.3804894" target="_blank" rel="noopener" class="highlight-link">DOI</a>
-                    </p>
+            <section class="card full-width reveal" id="experience">
+                <h2>Intern</h2>
+                <div class="item-list" id="internship">
+                    <div class="item-header-flex">
+                        <div class="item-title">iFLYTEK Co., Ltd.</div>
+                        <div class="item-date-right">May 2026 – Jul 2026</div>
+                    </div>
+                    <div class="item-subtitle">AI Agent Engineer</div>
+                    <ul>
+                        <li>Built a two-stage pipeline that turns text and screenshots into structured scam risk signals using LLMs, regex, blacklists, and OFCA registered-sender checks.</li>
+                        <li>Built semantic retrieval over scam cases using Qwen Embedding and PostgreSQL, with SerpAPI web search when the case database provided insufficient evidence.</li>
+                        <li>Co-developed a YAML-driven risk rule engine that records risk levels, triggered rules, and supporting evidence.</li>
+                    </ul>
                 </div>
-                <div class="item-list">
-                    <div class="item-title">On the Privacy Risks Caused by Images in Academic Papers</div>
-                    <p class="item-description">Sze Yiu Chau, Jianyu Lu, Kin Man Leung, Chi Fung Kwan, Che Wei Tu, Tsz Ching Tsang, Xinzhong Zhang, Yee Chiu Chen, <strong style="color: #fff;">Zirui Kong</strong>, Youqian Zhang.</p>
-                    <p class="item-description">
-                        <em>Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security (CCS ’26), November 2026.</em>
-                        <a href="https://doi.org/10.1145/3830454.3846727" target="_blank" rel="noopener" class="highlight-link">DOI</a>
-                    </p>
-                </div>
-                <div class="item-list">
-                    <div class="item-title">When Is a Similar Case Evidence? Web-Published Scam Reports in Local LLM Screening</div>
-                    <p class="item-description"><em>Under review.</em></p>
-                </div>
-            </section>
 
-            <section class="card full-width reveal" id="skills">
-                <h2>Skills</h2>
-                <dl class="skills-grid">
-                    <div>
-                        <dt>AI Agent Engineering</dt>
-                        <dd class="item-description">LangChain, LangGraph, function calling, MCP, human-in-the-loop review, idempotency, task recovery</dd>
+                <div class="item-list">
+                    <div class="item-header-flex">
+                        <div class="item-title">Sina Co., Ltd.</div>
+                        <div class="item-date-right">May 2025 – Jul 2025</div>
                     </div>
-                    <div>
-                        <dt>Retrieval-Augmented Generation</dt>
-                        <dd class="item-description">Qwen Embedding, PostgreSQL / pgvector, semantic search, web-search fallback</dd>
-                    </div>
-                    <div>
-                        <dt>Full-Stack Development</dt>
-                        <dd class="item-description">Python, FastAPI, Django, Vue, authentication, authorization, data isolation</dd>
-                    </div>
-                    <div>
-                        <dt>LLM Inference and Deployment</dt>
-                        <dd class="item-description">Local model deployment, vLLM, PyTorch, C++, CUDA, KV-cache compression and benchmarking</dd>
-                    </div>
-                </dl>
+                    <div class="item-subtitle">AI Agent Development Intern</div>
+                    <ul>
+                        <li>Wrapped Python web scrapers and external APIs as agent tools for retrieving automotive news, announcements, and manufacturer roadmaps.</li>
+                        <li>Built an editor-facing query workflow and prompt templates that assemble source-traceable event timelines for verification and drafting.</li>
+                    </ul>
+                </div>
             </section>
 
         </main>
