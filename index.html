@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zirui Kong, AI agent developer and MSc Robotics student at CUHK. Experience in agent workflows, retrieval, and LLM inference systems.">
     <title>Zirui Kong (Jerry) - Portfolio</title>
     <style>
         :root {
@@ -134,6 +135,7 @@
         }
         .btn-container {
             display: flex;
+            flex-wrap: wrap;
             gap: 0.8rem;
         }
         .btn {
@@ -266,7 +268,7 @@
             letter-spacing: 0.5px;
         }
 
-        section { scroll-margin-top: 100px; }
+        section, #internship { scroll-margin-top: 100px; }
 
         /* -------------------------------------------
            ✨ 重新构建的 Timeline 区域 (精准对齐 + 内部滚动)
@@ -376,6 +378,19 @@
             color: var(--text-muted);
         }
         .item-list li { margin-bottom: 0.5rem; }
+        .item-description {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+            gap: 1rem 2rem;
+            margin: 0;
+        }
+        .skills-grid dt { font-weight: 600; }
+        .skills-grid dd { margin: 0.3rem 0 0; }
         
         a.highlight-link {
             color: var(--accent-color);
@@ -391,6 +406,11 @@
             .profile-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; margin-top: 2rem; }
             .item-header-flex { flex-direction: column; }
         }
+        @media (max-width: 480px) {
+            .container { padding: 0 1rem; }
+            .card { padding: 1.25rem; }
+            .timeline-container .item-header { grid-template-columns: 2.5rem minmax(0, 1fr); }
+        }
     </style>
 </head>
 
@@ -400,9 +420,11 @@
             <div class="logo">Zirui Kong</div>
             <div class="menu">
                 <a href="#about">About</a>
-                <a href="#publications">Publications</a>
+                <a href="#education">Education</a>
                 <a href="#experience">Experience</a>
-                <a href="#internship">Internships</a>
+                <a href="#projects">Projects</a>
+                <a href="#publications">Papers</a>
+                <a href="#skills">Skills</a>
             </div>
         </div>
     </nav>
@@ -414,18 +436,17 @@
             </div>
             <div class="profile-info">
                 <h1>Zirui Kong</h1>
-                <p>Incoming MSc Robotics Student at The Chinese University of Hong Kong<br>
-                   BSc in Computer Science at The Hong Kong Polytechnic University</p>
+                <p>AI Agent Developer · MSc Robotics Student at The Chinese University of Hong Kong</p>
                 
                 <div class="tags-container">
-                    <span class="tag">AI Safety</span>
+                    <span class="tag">AI Agent Engineering</span>
+                    <span class="tag">RAG</span>
+                    <span class="tag">Python Backend</span>
                     <span class="tag">LLM Systems</span>
-                    <span class="tag">Tactile Sensor Security</span>
-                    <span class="tag">Frontend Development</span>
                 </div>
 
                 <div class="btn-container">
-                    <a href="mailto:jerryhongkong.kong@connect.polyu.hk" class="btn">Email</a>
+                    <a href="mailto:jerrykongmail@163.com" class="btn">Email</a>
                     <a href="#" class="btn wechat-btn" id="wechatBtn" role="button" aria-haspopup="true" aria-expanded="false">
                         WeChat
                         <div class="wechat-popup" role="dialog" aria-hidden="true">
@@ -436,21 +457,32 @@
                     </a>
                     <a href="https://github.com/JerryKongzzZ" class="btn" target="_blank" rel="noopener noreferrer">GitHub</a>
                     <a href="https://www.linkedin.com/in/ziruikong" class="btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="/cv.pdf" class="btn" target="_blank">CV (PDF)</a>
+                    <a href="/cv.pdf" class="btn" target="_blank" rel="noopener">CV (PDF)</a>
                 </div>
             </div>
         </header>
 
         <main class="grid">
             
-            <section class="card reveal">
+            <section class="card full-width reveal">
                 <h2>About</h2>
-                <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1rem;">
-                    I am an undergraduate student at The Hong Kong Polytechnic University, transitioning to an MSc in Robotics at The Chinese University of Hong Kong. 
+                <p class="item-description">
+                    I build AI agents and Python backends for workflows that combine retrieval, tool calling, and human review. My recent work includes scam screening, news research tools, and surgical supply recommendations. I also work on LLM inference performance, security in embodied AI, and privacy.
                 </p>
-                <p style="font-size: 0.95rem; color: var(--text-muted); margin: 0;">
-                    My research and engineering interests span <strong style="color: #fff; font-weight: 500;">AI safety, tactile sensor security, and LLM system optimization</strong>. I am passionate about building robust backend architectures and addressing security challenges in embodied intelligence.
-                </p>
+            </section>
+
+            <section class="card reveal" id="education">
+                <h2>Education</h2>
+                <div class="item-list">
+                    <div class="item-title">The Chinese University of Hong Kong</div>
+                    <p class="item-description">MSc in Robotics</p>
+                    <div class="item-date-right">Sep 2026 – Present</div>
+                </div>
+                <div class="item-list">
+                    <div class="item-title">The Hong Kong Polytechnic University</div>
+                    <p class="item-description">BSc in Computer Science, minor in Applied Mathematics</p>
+                    <div class="item-date-right">Jun 2022 – Jul 2026</div>
+                </div>
             </section>
 
             <section class="card reveal">
@@ -477,73 +509,100 @@
                 </div>
             </section>
 
-            <section class="card full-width reveal" id="publications">
-                <h2>Publications</h2>
-                <div class="item-list">
-                    <div class="item-title" style="margin-bottom: 0.4rem;">
-                        Phantom Force: Injecting Adversarial Tactile Perceptions into Embodied Intelligence via EMI
-                    </div>
-                    <div style="font-size: 0.95rem; color: var(--text-muted);">
-                        <strong style="color: #fff;">Zirui Kong</strong>, Youqian Zhang, Sze Yiu Chau.
-                    </div>
-                    <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.4rem;">
-                        <em>ACM Asia Conference on Computer and Communications Security (ASIA CCS '26), June 1--5, 2026, Bangalore, India.</em>
-                        <a href="https://doi.org/10.1145/3779208.3804894" target="_blank" class="highlight-link" style="margin-left: 0.5rem;">(Link)</a>
-                    </div>
-                </div>
-            </section>
-
             <section class="card full-width reveal" id="experience">
-                <h2>Research Experience</h2>
-                
+                <h2>Experience</h2>
+                <div class="item-list" id="internship">
+                    <div class="item-header-flex">
+                        <div class="item-title">iFLYTEK Co., Ltd.</div>
+                        <div class="item-date-right">May 2026 – Jul 2026</div>
+                    </div>
+                    <div class="item-subtitle">AI Agent Engineer</div>
+                    <ul>
+                        <li>Built a two-stage pipeline that turns text and screenshots into structured scam risk signals using LLMs, regex, blacklists, and OFCA registered-sender checks.</li>
+                        <li>Built semantic retrieval over scam cases using Qwen Embedding and PostgreSQL, with SerpAPI web search when the case database provided insufficient evidence.</li>
+                        <li>Co-developed a YAML-driven risk rule engine that records risk levels, triggered rules, and supporting evidence.</li>
+                    </ul>
+                </div>
+
                 <div class="item-list">
                     <div class="item-header-flex">
-                        <div class="item-title">AI Safety Research</div>
-                        <div class="item-date-right">09/2025 - Present</div>
+                        <div class="item-title">Sina Co., Ltd.</div>
+                        <div class="item-date-right">May 2025 – Jul 2025</div>
                     </div>
-                    <div class="item-subtitle">Research Assistant | Supervisor: Dr. ZHANG Youqian</div>
+                    <div class="item-subtitle">AI Agent Development Intern</div>
                     <ul>
-                        <li>Conducted research on tactile sensor security in embodied robots, focusing on EMI-based adversarial attacks on Hall-effect fingertip sensors.</li>
-                        <li>Evaluated how targeted signal injection can distort force perception and disrupt learning-based tactile classification.</li>
-                        <li>Identified robotic safety risks caused by compromised tactile sensing during manipulation tasks.</li>
+                        <li>Wrapped Python web scrapers and external APIs as agent tools for retrieving automotive news, announcements, and manufacturer roadmaps.</li>
+                        <li>Built an editor-facing query workflow and prompt templates that assemble source-traceable event timelines for verification and drafting.</li>
                     </ul>
                 </div>
-
-                <div class="item-list" style="margin-top: 2rem;">
-                    <div class="item-header-flex">
-                        <div class="item-title">Compress-Transfer-Decompress for LLM Serving</div>
-                        <div class="item-date-right">08/2025 - Present</div>
-                    </div>
-                    <div class="item-subtitle">LLM Systems Engineer | Supervisor: Dr. ZHANG Zhaorui</div>
-                    <ul>
-                        <li>Engineered a "Compress-Transfer-Decompress" pipeline in vLLM via Monkey-Patching to overcome PCIe bottlenecks during KV cache swapping.</li>
-                        <li>Developed a high-performance C++ PyBind11 wrapper for cuSZp, implementing dynamic error-bound scaling for GPU-accelerated tensor compression.</li>
-                        <li>Achieved a 3.06× compression ratio and 2.08× Swap-In speedup across eight LLMs, safely preserving generation quality.</li>
-                    </ul>
-                </div>
-
             </section>
 
-            <section class="card full-width reveal" id="internship">
-                <h2>Internships</h2>
-                
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
-                    <div class="item-list">
-                        <div class="item-header-flex">
-                            <div class="item-title">iFLYTEK Co., Ltd.</div>
-                            <div class="item-date-right">07/2025 - 08/2025</div>
-                        </div>
-                        <div class="item-subtitle" style="color: var(--text-muted);">Test Developer | Hefei, China</div>
+            <section class="card full-width reveal" id="projects">
+                <h2>Projects</h2>
+                <div class="item-list">
+                    <div class="item-header-flex">
+                        <div class="item-title">Green OR | Surgical Supply Recommendation Agent</div>
+                        <div class="item-date-right">Aug 2026 – Oct 2026</div>
                     </div>
-                    
-                    <div class="item-list">
-                        <div class="item-header-flex">
-                            <div class="item-title">Sina Com Technology</div>
-                            <div class="item-date-right">05/2025 - 07/2025</div>
-                        </div>
-                        <div class="item-subtitle" style="color: var(--text-muted);">Agent Developer | Beijing, China</div>
-                    </div>
+                    <div class="item-subtitle">Python · FastAPI · LangGraph · PostgreSQL / pgvector · Redis · Vue 3 · Langfuse</div>
+                    <ul>
+                        <li>Built a ReAct agent using a local Qwen 27B model to generate structured preoperative supply lists. Integrated document retrieval and Tavily search to support recommendations with citations.</li>
+                        <li>Built a Vue 3 interface with Server-Sent Events for preoperative recommendations, postoperative feedback, and case history. Implemented authentication, account-level data isolation, and encryption of sensitive fields.</li>
+                        <li>Integrated Redis checkpointing and Langfuse tracing, migrated 1,000+ synthetic case records, and completed 53 automated tests.</li>
+                    </ul>
                 </div>
+
+                <div class="item-list">
+                    <div class="item-header-flex">
+                        <div class="item-title">Compress–Transfer–Decompress Pipeline for LLM KV-Cache Offloading</div>
+                        <div class="item-date-right">Dec 2025 – May 2026</div>
+                    </div>
+                    <div class="item-subtitle">Python · PyTorch · vLLM · C++ · CUDA · PyBind11 · cuSZp</div>
+                    <ul>
+                        <li>Integrated cuSZp with vLLM’s CacheEngine to compress KV cache blocks before PCIe transfer and decompress them on arrival. Used PyBind11 and PyTorch’s current CUDA stream for asynchronous operation.</li>
+                        <li>Benchmarked eight open-source models on an RTX 5080. Measured a 2.42–3.06× compression ratio and effective swap-in and swap-out bandwidth of 2.08× and 1.77× the baseline, respectively.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="card full-width reveal" id="publications">
+                <h2>Research Papers</h2>
+                <div class="item-list">
+                    <div class="item-title">Phantom Force: Injecting Adversarial Tactile Perceptions into Embodied Intelligence via EMI</div>
+                    <p class="item-description"><strong style="color: #fff;">Zirui Kong</strong>, Youqian Zhang, Sze Yiu Chau.</p>
+                    <p class="item-description">
+                        <em>Poster, ACM Asia Conference on Computer and Communications Security (ASIA CCS ’26), June 2026.</em>
+                        <a href="https://doi.org/10.1145/3779208.3804894" target="_blank" rel="noopener" class="highlight-link">DOI</a>
+                    </p>
+                </div>
+                <div class="item-list">
+                    <div class="item-title">On the Privacy Risks Caused by Images in Academic Papers</div>
+                </div>
+                <div class="item-list">
+                    <div class="item-title">When Is a Similar Case Evidence? Web-Published Scam Reports in Local LLM Screening</div>
+                </div>
+            </section>
+
+            <section class="card full-width reveal" id="skills">
+                <h2>Skills</h2>
+                <dl class="skills-grid">
+                    <div>
+                        <dt>AI Agent Engineering</dt>
+                        <dd class="item-description">LangChain, LangGraph, function calling, MCP, human-in-the-loop review, idempotency, task recovery</dd>
+                    </div>
+                    <div>
+                        <dt>Retrieval-Augmented Generation</dt>
+                        <dd class="item-description">Qwen Embedding, PostgreSQL / pgvector, semantic search, web-search fallback</dd>
+                    </div>
+                    <div>
+                        <dt>Full-Stack Development</dt>
+                        <dd class="item-description">Python, FastAPI, Django, Vue, authentication, authorization, data isolation</dd>
+                    </div>
+                    <div>
+                        <dt>LLM Inference and Deployment</dt>
+                        <dd class="item-description">Local model deployment, vLLM, PyTorch, C++, CUDA, KV-cache compression and benchmarking</dd>
+                    </div>
+                </dl>
             </section>
 
         </main>
