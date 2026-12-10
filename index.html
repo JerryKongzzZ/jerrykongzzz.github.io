@@ -531,11 +531,12 @@
                         <div class="item-title">Green OR | Surgical Supply Recommendation Agent</div>
                         <div class="item-date-right">Aug 2026 – Oct 2026</div>
                     </div>
-                    <div class="item-subtitle">Python · FastAPI · LangGraph · PostgreSQL / pgvector · Redis · Vue 3 · Langfuse</div>
+                    <div class="item-subtitle">Python · FastAPI · LangGraph · PostgreSQL · Redis · Vue 3 · Tavily · Langfuse</div>
                     <ul>
-                        <li>Built a ReAct agent using a local Qwen 27B model to generate structured preoperative supply lists. Integrated document retrieval and Tavily search to support recommendations with citations.</li>
-                        <li>Built a Vue 3 interface with Server-Sent Events for preoperative recommendations, postoperative feedback, and case history. Implemented authentication, account-level data isolation, and encryption of sensitive fields.</li>
-                        <li>Integrated Redis checkpointing and Langfuse tracing, migrated 1,000+ synthetic case records, and completed 53 automated tests.</li>
+                        <li>Built a ReAct workflow with FastAPI, LangGraph, and a local Qwen 27B model for iterative tool calling and structured surgical supply list generation.</li>
+                        <li>Implemented document RAG with PostgreSQL and pgvector. Wrapped Tavily search, a calculator, and business query tools to support answers with source citations.</li>
+                        <li>Built a Vue 3 frontend with Server-Sent Events for preoperative advice, postoperative feedback, and case history. Implemented login authentication, per-account data isolation, and encryption of sensitive fields.</li>
+                        <li>Integrated Redis checkpointing and Langfuse tracing with token monitoring. Migrated 1,000+ synthetic case records and completed end-to-end acceptance testing and 53 automated tests.</li>
                     </ul>
                 </div>
 
@@ -544,10 +545,11 @@
                         <div class="item-title">Compress–Transfer–Decompress Pipeline for LLM KV-Cache Offloading</div>
                         <div class="item-date-right">Dec 2025 – May 2026</div>
                     </div>
-                    <div class="item-subtitle">Python · PyTorch · vLLM · C++ · CUDA · PyBind11 · cuSZp</div>
+                    <div class="item-subtitle">Python · PyTorch · vLLM · C++ · CUDA · PyBind11</div>
                     <ul>
-                        <li>Integrated cuSZp with vLLM’s CacheEngine to compress KV cache blocks before PCIe transfer and decompress them on arrival. Used PyBind11 and PyTorch’s current CUDA stream for asynchronous operation.</li>
-                        <li>Benchmarked eight open-source models on an RTX 5080. Measured a 2.42–3.06× compression ratio and effective swap-in and swap-out bandwidth of 2.08× and 1.77× the baseline, respectively.</li>
+                        <li>Integrated cuSZp with vLLM’s CacheEngine to address PCIe bottlenecks in long-context inference. Implemented KV-cache compression, transfer, and decompression, with a measured compression ratio of 2.42–3.06×.</li>
+                        <li>Wrapped the compression interfaces in PyBind11 and bound them to PyTorch’s current CUDA stream. Used dynamic error bounds and compressed-block metadata to support asynchronous compression and transfer.</li>
+                        <li>Benchmarked eight open-source models, including Qwen2.5, on an RTX 5080. Effective swap-in and swap-out bandwidth reached 2.08× and 1.77× the baseline, respectively.</li>
                     </ul>
                 </div>
             </section>
@@ -561,9 +563,9 @@
                     </div>
                     <div class="item-subtitle">AI Agent Engineer</div>
                     <ul>
-                        <li>Built a two-stage pipeline that turns text and screenshots into structured scam risk signals using LLMs, regex, blacklists, and OFCA registered-sender checks.</li>
-                        <li>Built semantic retrieval over scam cases using Qwen Embedding and PostgreSQL, with SerpAPI web search when the case database provided insufficient evidence.</li>
-                        <li>Co-developed a YAML-driven risk rule engine that records risk levels, triggered rules, and supporting evidence.</li>
+                        <li>Implemented Tier A/B two-stage feature extraction using LLM inference, regex rules, blacklist verification, and OFCA registered-sender lookups to turn text and screenshots into structured risk signals.</li>
+                        <li>Built semantic search over scam cases with Qwen Embedding and PostgreSQL, using SerpAPI web search when in-domain cases were insufficient.</li>
+                        <li>Co-developed a YAML-driven risk rule engine that outputs risk levels, triggered rules, and evidence records to explain decisions and trace issues.</li>
                     </ul>
                 </div>
 
@@ -574,8 +576,9 @@
                     </div>
                     <div class="item-subtitle">AI Agent Development Intern</div>
                     <ul>
-                        <li>Wrapped Python web scrapers and external APIs as agent tools for retrieving automotive news, announcements, and manufacturer roadmaps.</li>
-                        <li>Built an editor-facing query workflow and prompt templates that assemble source-traceable event timelines for verification and drafting.</li>
+                        <li>Wrapped Python web scrapers and external APIs as agent tools for retrieving automotive news archives and public materials about car models, manufacturers, and trending events.</li>
+                        <li>Connected retrieval and content organization in an editor-facing query workflow that traces current events back to historical news, announcements, and manufacturer roadmaps.</li>
+                        <li>Designed prompt templates that extract key events and background from multiple sources and arrange them chronologically for editors to verify and use in drafts.</li>
                     </ul>
                 </div>
             </section>
